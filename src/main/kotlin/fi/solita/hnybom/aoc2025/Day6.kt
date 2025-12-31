@@ -50,9 +50,12 @@ class Day6 {
         val next = remaining.first()
 
         return if (next.isBlank()) {
-            gatherEquations(remaining.drop(1), emptyList(), acc + Equation(
-            currentNumbers, currentOperation),
-            operations)
+            gatherEquations(
+                remaining.drop(1),
+                emptyList(),
+                acc + Equation(currentNumbers, currentOperation),
+                operations
+            )
         } else {
             gatherEquations(remaining.drop(1), currentNumbers + next.trim().toLong(), acc, operations)
         }
